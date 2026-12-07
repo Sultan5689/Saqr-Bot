@@ -18,11 +18,15 @@ class WarpathAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
-        showOverlay()
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
-        // Observe app/window transitions only. Game-specific recognition is added after UI calibration.
+        val foregroundPackage = event?.packageName?.toString() ?: return
+        if (foregroundPackage == WARPATH_PACKAGE) {
+            showOverlay()
+        } else if (panel != null) {
+            removeOverlay()
+        }
     }
 
     override fun onInterrupt() {
@@ -92,5 +96,9 @@ class WarpathAccessibilityService : AccessibilityService() {
     override fun onDestroy() {
         removeOverlay()
         super.onDestroy()
+    }
+
+    companion object {
+        private const val WARPATH_PACKAGE = "com.wondergames.warpath.gp"
     }
 }
