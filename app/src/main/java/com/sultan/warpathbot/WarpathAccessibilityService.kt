@@ -127,7 +127,10 @@ class WarpathAccessibilityService : AccessibilityService() {
                 val image = InputImage.fromBitmap(bitmap, 0)
                 textRecognizer.process(image)
                     .addOnSuccessListener { result ->
-                        val recognized = result.textBlocks.joinToString("\n") { it.text }.take(600)
+                        val recognized = result.textBlocks.take(8).joinToString("\n") { block ->
+                            val bounds = block.boundingBox
+                            if (bounds == null) block.text else "${block.text} [مركز: ${bounds.centerX()}, ${bounds.centerY()}]"
+                        }.take(600)
                         status?.text = if (recognized.isBlank()) {
                             "لم يتم العثور على نص واضح في الشاشة."
                         } else {
