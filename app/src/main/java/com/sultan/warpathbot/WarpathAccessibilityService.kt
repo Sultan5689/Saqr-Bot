@@ -2,7 +2,6 @@ package com.sultan.warpathbot
 
 import android.accessibilityservice.AccessibilityService
 import android.graphics.PixelFormat
-import android.os.Build
 import android.view.Gravity
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
@@ -58,9 +57,8 @@ class WarpathAccessibilityService : AccessibilityService() {
             text = "إغلاق اللوحة"
             setOnClickListener { removeOverlay() }
         })
-        val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
-        else @Suppress("DEPRECATION") WindowManager.LayoutParams.TYPE_PHONE
+        // minSdk is 26, so TYPE_APPLICATION_OVERLAY is always available.
+        val type = WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
         val params = WindowManager.LayoutParams(
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
