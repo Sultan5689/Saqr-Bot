@@ -1,25 +1,30 @@
-# Warpath Auto Bot (Android)
+# Warpath Auto Bot — Android
 
-An Android accessibility-based automation companion for Warpath.
+A native Android companion project for controlled, user-configured Warpath workflows.
 
-## Current status
-This repository is the native Android project foundation. The first milestone provides:
-- Arabic-first control panel
-- Accessibility service permission flow
-- Floating control overlay
-- Start / pause / stop controls
-- Task scheduler foundation
-- Safety stop when the target app is not in the foreground
+## Implemented in the current foundation
+- Arabic Android control panel.
+- Accessibility service integration.
+- Floating controls shown only while the official Warpath package is in the foreground.
+- Start and pause state controls.
+- Daily reminder schedules for resources, troops, daily tasks, and base development.
+- WorkManager persistence for scheduled reminders.
+- GitHub Actions debug APK build and prerelease publishing.
 
-Game-specific task recognition and calibrated actions must be validated against the current Warpath UI before they are enabled. The app does not bypass anti-cheat, CAPTCHA, account protections, or server-side restrictions.
+## Not yet implemented
+The current build does **not** autonomously collect resources, dispatch troops, upgrade buildings, train units, or complete in-game events. The schedule currently creates daily reminders; it does not execute game actions. Reliable game automation requires real screenshots from the target device, visual calibration for the installed game version and screen resolution, and device testing. Do not treat the current APK as a finished gameplay bot.
 
-## Build
-Open this repository in Android Studio, or run the GitHub Actions workflow to build a debug APK.
+## Build and download
+Every push to `main` runs the Android build. A successful build uploads a workflow artifact and publishes a prerelease APK.
+
+- Open **Actions** to inspect build logs and artifacts.
+- Open **Releases** to download the latest APK.
 
 ## Requirements
-- Android 8.0+ (API 26+)
-- Accessibility permission granted by the device owner
-- Display-over-other-apps permission for the floating controller
+- Android 8.0 (API 26) or newer.
+- User-granted Accessibility permission.
+- User-granted display-over-other-apps permission.
+- Notification permission for scheduled reminders on Android 13+.
 
-## Important
-Automation may be restricted by the game's terms. Use only where permitted. The app never requests your Warpath password.
+## Safety and account integrity
+The app does not request or store game credentials and does not attempt to bypass anti-cheat, CAPTCHA, account protections, or server-side restrictions. Automated gameplay may violate the game's terms; use only where permitted.
